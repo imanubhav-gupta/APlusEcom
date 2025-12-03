@@ -2,6 +2,9 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
+
+require("dotenv").config();  // <---- VERY IMPORTANT
+
 const authRouter = require("./routes/auth/auth-routes");
 const adminProductsRouter = require("./routes/admin/products-routes");
 const adminOrderRouter = require("./routes/admin/order-routes");
@@ -15,11 +18,12 @@ const shopReviewRouter = require("./routes/shop/review-routes");
 
 const commonFeatureRouter = require("./routes/common/feature-routes");
 
-//create a database connection -> u can also
-//create a separate file for this and then import/use that file here
+// Debug env variable
+console.log("DB URL from ENV:", process.env.db_url);
 
+// Connect to MongoDB
 mongoose
-  .connect("db_url")
+  .connect(process.env.db_url)
   .then(() => console.log("MongoDB connected"))
   .catch((error) => console.log(error));
 
@@ -43,6 +47,7 @@ app.use(
 
 app.use(cookieParser());
 app.use(express.json());
+
 app.use("/api/auth", authRouter);
 app.use("/api/admin/products", adminProductsRouter);
 app.use("/api/admin/orders", adminOrderRouter);
